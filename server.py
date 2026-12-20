@@ -102,6 +102,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_middleware(PrivateNetworkMiddleware)
+# /static/... keeps the original local layout; root-level files match the
+# relative ./ paths used by the GitHub Pages copy of web/index.html.
 app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")
 
 
@@ -114,6 +116,21 @@ def require_reader() -> LipReader:
 @app.get("/")
 def index():
     return FileResponse(WEB_DIR / "index.html")
+
+
+@app.get("/app.js")
+def app_js():
+    return FileResponse(WEB_DIR / "app.js", media_type="text/javascript")
+
+
+@app.get("/styles.css")
+def styles_css():
+    return FileResponse(WEB_DIR / "styles.css", media_type="text/css")
+
+
+@app.get("/favicon.svg")
+def favicon():
+    return FileResponse(WEB_DIR / "favicon.svg", media_type="image/svg+xml")
 
 
 @app.get("/api/status")
