@@ -11,6 +11,9 @@ server at `http://127.0.0.1:8765`.
 
 Live page: [https://7audio.github.io/lipread/](https://7audio.github.io/lipread/)
 
+> **First-time setup:** open [Settings → Pages](https://github.com/7audio/lipread/settings/pages), set **Source** to **GitHub Actions**, then re-run the failed *Deploy GitHub Pages* workflow (or push any commit to `main`). This agent could not enable Pages via the API.
+
+
 The recognition engine lives in `vsr/` and does not depend on the web page, so
 the same pipeline can later be called from a Linux desktop application.
 
