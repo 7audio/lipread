@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lip-reading PoC</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Visual speech recognition · English · video only</p>
+        <h1>Mouth the words. The camera reads your lips.</h1>
+        <p class="lede">
+          This page asks for the camera, watches the mouth, and writes the
+          recognized English into the text box. The microphone is never used.
+          Frames are sent to a Python recognition server you run locally
+          (default <code>http://127.0.0.1:8765</code>).
+        </p>
+      </header>
+
+      <section class="status-row" aria-label="System status">
+        <div class="chip" id="chip-camera" data-state="wait">Camera: requesting permission</div>
+        <div class="chip" id="chip-model" data-state="wait">Model: loading</div>
+        <div class="chip" id="chip-face" data-state="wait">Face / mouth: waiting</div>
+        <div class="chip" id="chip-recog" data-state="idle">Recognition: idle</div>
+      </section>
+
+      <section class="stage">
+        <div class="preview-card">
+          <video id="preview" autoplay playsinline muted></video>
+          <canvas id="grabber" hidden></canvas>
+          <p class="preview-note" id="preview-note">Live camera preview</p>
+        </div>
+
+        <div class="controls-card">
+          <label class="field-label" for="server-url">Local recognition server</label>
+          <div class="server-row">
+            <input
+              id="server-url"
+              type="url"
+              spellcheck="false"
+              autocomplete="off"
+              value="http://127.0.0.1:8765"
+            />
+            <button id="save-server-btn" type="button" class="secondary">Use server</button>
+          </div>
+
+          <ol class="steps">
+            <li>Start the local Python server (see the README), then click <strong>Use server</strong>.</li>
+            <li>Allow the camera when the browser asks. If Chrome asks to allow local network access for this site, allow it.</li>
+            <li>Face the camera in even light, mouth fully visible.</li>
+            <li>Press <strong>Start utterance</strong>, silently mouth an English sentence, then press <strong>Stop and read lips</strong>.</li>
+          </ol>
+
+          <div class="buttons">
+            <button id="start-btn" type="button" disabled>Start utterance</button>
+            <button id="stop-btn" type="button" disabled>Stop and read lips</button>
+            <button id="sample-btn" type="button" class="secondary">Run sample clip</button>
+            <button id="retry-camera-btn" type="button" class="secondary" hidden>Retry camera</button>
+          </div>
+
+          <label class="field-label" for="transcript">Recognized text</label>
+          <textarea
+            id="transcript"
+            rows="3"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Recognized English will appear here"
+          ></textarea>
+          <p class="hint" id="detail">Waiting for the camera and the lip-reading model.</p>
+          <img id="mouth-preview" alt="Mouth crops sent to the model" hidden />
+        </div>
+      </section>
+
+      <section class="notes">
+        <h2>How to try it</h2>
+        <p>
+          Speak with your lips only. Short, clearly articulated English works
+          better than mumbling. Keep the utterance under 12 seconds. Lip reading
+          is ambiguous: <em>pat</em>, <em>bat</em>, and <em>mat</em> can look
+          alike, so expect some wrong words even when the pipeline is working.
+        </p>
+        <p>
+          The sample clip is a public LRS3 / TED face video with the audio
+          removed. The known transcript is “what is the exact relationship
+          between levels of greenhouse gases and planetary”. Use it to check
+          that recognition runs without a live person. The sample is processed
+          by your local server.
+        </p>
+        <p class="license-note">
+          Model weights are research / non-commercial (LRS3). They are downloaded
+          on your machine by <code>scripts/download_assets.py</code> and are not
+          shipped in this public repository.
+        </p>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

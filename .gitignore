@@ -1,0 +1,9 @@
+.DS_Store
+*.log
+models/*.json
+models/*.onnx
+models/*.tflite
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
